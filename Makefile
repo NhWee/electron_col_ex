@@ -4,6 +4,7 @@
 #   make results    run the five MG5-free analysis scripts (~10 min: pull study 5, extensions 4)
 #   make figures    refresh the plots README.md embeds (figures/), re-running only
 #                   the scripts whose inputs changed since their last run
+#   make talk       redraw the results-deck figures into talk/figures/
 #   make all        test + figures
 #   make clean      delete data/processed/ (everything in it is regenerable)
 #
@@ -28,7 +29,7 @@ FIGURES := figures/opal_mumu_lineshape.png figures/closure_toy_lineshape.png \
            figures/mumu_extended_lineshape.png figures/joint_fit.png \
            figures/afb_real_data.png
 
-.PHONY: help test results figures all clean
+.PHONY: help test results figures talk all clean
 
 help:
 	@sed -n 's/^#   //p' Makefile
@@ -39,6 +40,9 @@ test:
 results: $(STAMPS)/compute $(STAMPS)/toy $(STAMPS)/pull $(STAMPS)/extended $(STAMPS)/afb
 
 figures: $(FIGURES)
+
+talk: $(STAMPS)/compute $(STAMPS)/toy $(STAMPS)/pull
+	$(PYTHON) talk/make_figures.py
 
 all: test figures
 

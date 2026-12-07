@@ -1214,6 +1214,7 @@ data/raw/                       hand-transcribed OPAL tables (tracked)
 data/processed/                 script output: tables and plots (gitignored)
 figures/                        the plots this README embeds (tracked), refreshed by `make figures`
 docs/WALKTHROUGH.md             step-by-step guide: what each command does and what to look for
+talk/                           figures and equations for the results deck (`make talk`)
 Makefile                        make test / results / figures / all, re-running only what changed
 run_all.sh                      runs every step in order with an explanatory banner
 ROADMAP.md                      what was improved, what is still open
